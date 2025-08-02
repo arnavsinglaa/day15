@@ -1,0 +1,105 @@
+menu = {
+    "espresso": {
+        "ingredients": {
+            "water": 50,
+            "coffee": 18,
+        },
+        "cost": 15,
+    },
+    "latte": {
+        "ingredients": {
+            "water": 200,
+            "milk": 150,
+            "coffee": 24,
+        },
+        "cost": 25,
+    },
+    "cappuccino": {
+        "ingredients": {
+            "water": 250,
+            "milk": 100,
+            "coffee": 24,
+        },
+        "cost": 50,
+    }
+}
+
+resources = {
+    "water": 300,
+    "milk": 200,
+    "coffee": 100,
+}
+
+def resources_left(order_ingredients):
+    """Returns True if resources are sufficient, False otherwise."""
+    for item in order_ingredients:
+        if order_ingredients[item] > resources.get(item, 0): # Using .get is safer
+            print(f"Sorry, there is not enough {item}.")
+            return False
+    return True
+
+
+def coffee_process(drink_name, order_ingredients):
+    # Deduct the used ingredients from the resources
+    for item in order_ingredients:
+        resources[item] -= order_ingredients[item]
+    print(f"Here is your drink {drink_name}. Enjoy!")
+
+
+machine= True
+
+profit= 0
+
+def process_money():
+    print("Please insert your money.")
+    total= int(input("How many 5rs notes? "))*5
+    total += int(input("How many 10rs notes? "))*10
+    total += int(input("How many 20rs notes? "))*20
+    total += int(input("How many 50rs notes? "))*50
+    return total
+
+def transaction(money,drink_cost):
+    int(money)
+    int(drink_cost)
+    if money>=drink_cost:
+        global profit
+        profit+=drink_cost
+        change=money-drink_cost
+        print(f"Your change: {change}rs")
+        return True
+    else:
+        print("Sorry, you don't have enough money!")
+        return False
+
+
+
+while machine:
+    choice= input("What would you like? Espresso/Latte/Cappuccino? ").lower()
+    if choice== "off":
+        machine= False
+        print("Machine has been turned off!")
+    elif choice== "report":
+        print(f"Water: {resources['water']}mL")
+        print(f"Milk: {resources['milk']}mL")
+        print(f"Coffee: {resources['coffee']}g")
+        print(f"Money: {profit}Rs")
+    else:
+        drink= menu[choice]
+        print(f"Your drink costs {drink["cost"]}")
+        if resources_left(drink["ingredients"]):
+            payment= process_money()
+            if transaction(payment,drink["cost"]):
+                coffee_process(choice, drink["ingredients"])
+
+
+
+
+
+
+
+
+
+
+
+
+
